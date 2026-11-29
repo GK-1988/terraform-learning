@@ -2,10 +2,10 @@ variable "instance_type" {
   type        = string
   description = "EC2 instance type"
   default     = "t3.micro"
-   validation {
-        condition     = contains(["t3.micro", "t3.small", "t3.medium", "t3.large"], var.instance_type)
-        error_message = "instance_type must be one of t3.micro, t3.small, t3.medium, t3.large."        
-    }
+  validation {
+    condition     = contains(["t3.micro", "t3.small", "t3.medium", "t3.large"], var.instance_type)
+    error_message = "instance_type must be one of t3.micro, t3.small, t3.medium, t3.large."
+  }
 }
 
 
@@ -16,27 +16,27 @@ variable "ami_id" {
 }
 
 variable "ec2_tags" {
-    type = map
-    default = {
-        Name = "roboshop-vars"
-        Environment = "dev"
-        Terraform = "true"
-        project = "roboshop"
-        Component = "mongodb"
-    }
+  type = map(any)
+  default = {
+    Name        = "roboshop-vars"
+    Environment = "dev"
+    Terraform   = "true"
+    project     = "roboshop"
+    Component   = "mongodb"
+  }
 }
 
 variable "cidr" {
-    type = list
-    default = ["0.0.0.0/0"] 
+  type    = list(any)
+  default = ["0.0.0.0/0"]
 }
 
 variable "from_port" {
-    type = number
-    default = 0
+  type    = number
+  default = 0
 }
 
-   
+
 
 
 

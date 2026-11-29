@@ -1,16 +1,16 @@
 variable "project" {
-    default = "roboshop"
+  default = "roboshop"
 }
 
 variable "environment" {
-    default = "dev"
+  default = "dev"
 }
 
 variable "instance_type" {
   type        = string
   description = "EC2 instance type"
   default     = "t3.micro"
-  
+
 }
 
 
@@ -21,19 +21,19 @@ variable "ami_id" {
 }
 
 variable "instances" {
-    type = list
-    default = ["mongodb", "redis", "mysql", "rabbitmq", "catalogue", "user", "cart", "shipping", "payment", "frontend"]
+  type    = list(any)
+  default = ["mongodb", "redis", "mysql", "rabbitmq", "catalogue", "user", "cart", "shipping", "payment", "frontend"]
 }
 
 
 variable "zone_id" {
-    type = string
-    default = "Z0977219186C15T2CZIRP"  
+  type    = string
+  default = "Z0977219186C15T2CZIRP"
 }
 
 
 variable "domain_name" {
-    default = "opsify.online"
+  default = "opsify.online"
 }
 
 

@@ -1,16 +1,16 @@
 variable "project" {
-    default = "roboshop"
+  default = "roboshop"
 }
 
 variable "environment" {
-    default = "dev"
+  default = "dev"
 }
 
 variable "instance_type" {
   type        = string
   description = "EC2 instance type"
   default     = "t3.micro"
-  
+
 }
 
 
@@ -21,29 +21,61 @@ variable "ami_id" {
 }
 
 variable "instances" {
-    type = map
-    default = {
-        mongodb = {
-            instance_type = "t3.micro"
-            port_no = 27017
-        },
-        redis = {
-            instance_type = "t3.micro"
-            port_no = 6379
-        } 
-                }
-    
-}
+  type = map(any)
+  default = {
+    mongodb = {
+      instance_type = "t3.micro"
+      port_no       = 27017
+    },
+    redis = {
+      instance_type = "t3.micro"
+      port_no       = 6379
+    },
+    mysql = {
+      instance_type = "t3.micro"
+      port_no       = 3306
+    },
+    rabbitmq = {
+      instance_type = "t3.micro"
+      port_no       = 5672
+    },
+    catalogue = {
+      instance_type = "t3.micro"
+      port_no       = 8080
+    },
+    user = {
+      instance_type = "t3.micro"
+      port_no       = 8080
+    },
+    cart = {
+      instance_type = "t3.micro"
+      port_no       = 8080
+    },
+    shipping = {
+      instance_type = "t3.micro"
+      port_no       = 8080
+    },
 
+    payment = {
+      instance_type = "t3.micro"
+      port_no       = 8080
+    },
+
+    frontend = {
+      instance_type = "t3.micro"
+      port_no       = 80
+    }
+  }
+
+}
 
 variable "zone_id" {
-    type = string
-    default = "Z0977219186C15T2CZIRP"  
+  type    = string
+  default = "Z0977219186C15T2CZIRP"
 }
 
-
 variable "domain_name" {
-    default = "opsify.online"
+  default = "opsify.online"
 }
 
 
